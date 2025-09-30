@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Number System Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 40px;
+      text-align: center;
+}
+
+    h2 {
+      color: #333;
+}
+
+.converter {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      display: inline-block;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+    input, select, button {
+      margin: 10px;
+      padding: 10px;
+      font-size: 16px;
+      width: 200px;
+}
+
+    button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+}
+
+    button:hover {
+      background-color: #0056b3;
+}
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+}
+  </style>
+</head>
+<body>
+  <h2>Number System Converter</h2>
+  <div class="converter">
+    <input type="text" id="input" placeholder="Enter number">
+    <br>
+    <select id="from">
+      <option>Decimal</option>
+      <option>Binary</option>
+      <option>Hexadecimal</option>
+      <option>Octal</option>
+    </select>
+    <select id="to">
+      <option>Decimal</option>
+      <option>Binary</option>
+      <option>Hexadecimal</option>
+      <option>Octal</option>
+    </select>
+    <br>
+    <button onclick="convert()">Convert</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function convert() {
+      const input = document.getElementById('input').value.trim();
+      const from = document.getElementById('from').value;
+      const to = document.getElementById('to').value;
+      let decimal;
+
+      try {
+        switch (from) {
+          case 'Binary':
+            decimal = parseInt(input, 2);
+            break;
+          case 'Hexadecimal':
+            decimal = parseInt(input, 16);
+            break;
+          case 'Octal':
+            decimal = parseInt(input, 8);
+            break;
+          default:
+            decimal = parseInt(input, 10);
+}
+
+        if (isNaN(decimal)) throw 'Invalid input';
+
+        let result;
+        switch (to) {
+          case 'Binary':
+            result = decimal.toString(2);
+            break;
+          case 'Hexadecimal':
+            result = decimal.toString(16).toUpperCase();
+            break;
+          case 'Octal':
+            result = decimal.toString(8);
+            break;
+          default:
+            result = decimal.toString(10);
+}
+
+        document.getElementById('result').innerText = `Result: ${result}`;
+} catch (err) {
+        document.getElementById('result').innerText = 'Invalid input or conversion';
+}
+}
+  </script>
+</body>
+</html>
